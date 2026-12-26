@@ -1,0 +1,44 @@
+{
+  "name": "lalea-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Lalea personal language-learning vocabulary (read-only) and local SRT/VTT subtitle tools",
+  "type": "module",
+  "license": "MIT",
+  "author": "Lalea <hello@lalea.app>",
+  "homepage": "https://lalea.app/?utm_source=mcp_github",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lalea-app/lalea-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lalea-app/lalea-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "language-learning",
+    "vocabulary",
+    "subtitles",
+    "srt",
+    "vtt",
+    "dual-subtitles",
+    "spaced-repetition",
+    "lalea"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "lalea-mcp": "./bin/lalea-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/lalea-mcp.js",
+    "test": "node --test test/mcp.test.js"
+  }
+}
