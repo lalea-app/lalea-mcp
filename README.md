@@ -1,5 +1,7 @@
 # lalea-mcp
 
+[![lalea-mcp MCP server](https://glama.ai/mcp/servers/lalea-app/lalea-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lalea-app/lalea-mcp)
+
 Model Context Protocol (MCP) server for [Lalea](https://lalea.app/?utm_source=mcp_github) - connect your personal language-learning vocabulary from videos and series (read-only) to stdio MCP clients, plus local SRT/WebVTT subtitle tools that run offline with zero API calls.
 
 ## What it does
@@ -115,6 +117,13 @@ Use VS Code `inputs` with `"password": true` so your key is never stored or comm
 - **Rate limits:** 30 requests per hour per key on Lalea MCP endpoints (plus a 10 requests/second global cap).
 - **Local subtitle processing:** `merge_dual_subtitles` and `fix_subtitles` run entirely on your machine with no network calls, a 2 MiB per-input limit, and a 4 MiB output cap.
 - **HTTPS enforced:** `LALEA_BASE_URL` defaults to `https://lalea.app` and rejects non-HTTPS remote URLs and HTTP redirects so keys are never sent in plaintext or forwarded.
+
+## Inspect & try online
+
+`lalea-mcp` is listed in the [Glama MCP directory](https://glama.ai/mcp/servers/lalea-app/lalea-mcp), where you can:
+
+- browse all 5 tool definitions and inspect the server's quality score
+- try the server in your browser from the listing page or via [MCP Inspector](https://glama.ai/mcp/inspector) (local subtitle tools work without a key; personal vocabulary tools require `LALEA_API_KEY`)
 
 ## About Lalea
 
