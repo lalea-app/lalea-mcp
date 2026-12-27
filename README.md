@@ -2,7 +2,7 @@
 
 [![lalea-mcp MCP server](https://glama.ai/mcp/servers/lalea-app/lalea-mcp/badges/score.svg)](https://glama.ai/mcp/servers/lalea-app/lalea-mcp)
 
-Model Context Protocol (MCP) server for [Lalea](https://lalea.app/?utm_source=mcp_github) - connect your personal language-learning vocabulary from videos and series (read-only) to stdio MCP clients, plus local SRT/WebVTT subtitle tools that run offline with zero API calls.
+Model Context Protocol (MCP) server for [Lalea](https://lalea.app/?utm_source=mcp_readme) - connect your personal language-learning vocabulary from videos and series (read-only) to stdio MCP clients, plus local SRT/WebVTT subtitle tools that run offline with zero API calls.
 
 ## What it does
 
@@ -30,25 +30,15 @@ Once connected to your MCP client, you can ask:
 
 ## Quick start
 
-### 1. Clone the repository (zero `npm install` needed)
+Requires Node.js 18 or later.
 
-```bash
-git clone https://github.com/lalea-app/lalea-mcp.git
-cd lalea-mcp
-npm test
-```
+### 1. Get a read-only Lalea MCP key (optional for local subtitle tools)
 
-Requires Node.js 18 or later and installs zero third-party dependencies.
-
-### 2. Get a read-only Lalea MCP key (optional for local subtitle tools)
-
-Sign in to [Lalea](https://lalea.app/account?utm_source=mcp_github#mcpCard), open **Account -> AI assistant (MCP)**, and click **Create key**. Your key starts with `lmcp_` and is shown once.
+Sign in to [Lalea](https://lalea.app/account?utm_source=mcp_readme#mcpCard), open **Account -> AI assistant (MCP)**, and click **Create key**. Your key starts with `lmcp_` and is shown once.
 
 If you only want `merge_dual_subtitles` and `fix_subtitles`, you can omit `LALEA_API_KEY`.
 
-### 3. Add to your MCP client
-
-Replace `/absolute/path/to/lalea-mcp/bin/lalea-mcp.js` with the full path where you cloned the repository.
+### 2. Add to your MCP client
 
 #### Claude Desktop (`claude_desktop_config.json`)
 
@@ -56,8 +46,8 @@ Replace `/absolute/path/to/lalea-mcp/bin/lalea-mcp.js` with the full path where 
 {
   "mcpServers": {
     "lalea": {
-      "command": "node",
-      "args": ["/absolute/path/to/lalea-mcp/bin/lalea-mcp.js"],
+      "command": "npx",
+      "args": ["-y", "lalea-mcp@0.1.1"],
       "env": {
         "LALEA_API_KEY": "<YOUR_LALEA_MCP_KEY>"
       }
@@ -72,8 +62,8 @@ Replace `/absolute/path/to/lalea-mcp/bin/lalea-mcp.js` with the full path where 
 {
   "mcpServers": {
     "lalea": {
-      "command": "node",
-      "args": ["/absolute/path/to/lalea-mcp/bin/lalea-mcp.js"],
+      "command": "npx",
+      "args": ["-y", "lalea-mcp@0.1.1"],
       "env": {
         "LALEA_API_KEY": "<YOUR_LALEA_MCP_KEY>"
       }
@@ -99,8 +89,8 @@ Use VS Code `inputs` with `"password": true` so your key is never stored or comm
   "servers": {
     "lalea": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/lalea-mcp/bin/lalea-mcp.js"],
+      "command": "npx",
+      "args": ["-y", "lalea-mcp@0.1.1"],
       "env": {
         "LALEA_API_KEY": "${input:lalea_api_key}"
       }
@@ -109,11 +99,21 @@ Use VS Code `inputs` with `"password": true` so your key is never stored or comm
 }
 ```
 
+#### Local development / from source
+
+```bash
+git clone https://github.com/lalea-app/lalea-mcp.git
+cd lalea-mcp
+npm test
+read -rs -p "LALEA_API_KEY: " LALEA_API_KEY && echo "" && export LALEA_API_KEY
+node ./bin/lalea-mcp.js
+```
+
 ## Security & privacy
 
 - **Strictly read-only:** `lmcp_` keys only access three `GET` endpoints (`/api/mcp/stats`, `/api/mcp/due`, `/api/mcp/vocab`). Write methods return `405`. Keys cannot modify account settings, delete words, or access billing.
 - **Scoped to your account only:** each key returns only saved words and study stats belonging to its owner.
-- **Hash-only storage & instant revocation:** Lalea stores only a SHA-256 hash of your key. You can rotate or revoke it anytime in [Account settings](https://lalea.app/account?utm_source=mcp_github#mcpCard).
+- **Hash-only storage & instant revocation:** Lalea stores only a SHA-256 hash of your key. You can rotate or revoke it anytime in [Account settings](https://lalea.app/account?utm_source=mcp_readme#mcpCard).
 - **Rate limits:** 30 requests per hour per key on Lalea MCP endpoints (plus a 10 requests/second global cap).
 - **Local subtitle processing:** `merge_dual_subtitles` and `fix_subtitles` run entirely on your machine with no network calls, a 2 MiB per-input limit, and a 4 MiB output cap.
 - **HTTPS enforced:** `LALEA_BASE_URL` defaults to `https://lalea.app` and rejects non-HTTPS remote URLs and HTTP redirects so keys are never sent in plaintext or forwarded.
@@ -127,7 +127,7 @@ Use VS Code `inputs` with `"password": true` so your key is never stored or comm
 
 ## About Lalea
 
-[Lalea](https://lalea.app/?utm_source=mcp_github) helps you learn languages from the videos and series you already watch - with dual subtitles, instant in-scene word lookups, and daily spaced-repetition review across browser extensions and media players.
+[Lalea](https://lalea.app/?utm_source=mcp_readme) helps you learn languages from the videos and series you already watch - with dual subtitles, instant in-scene word lookups, and daily spaced-repetition review across browser extensions and media players.
 
 ## License
 

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lalea-app/lalea-mcp",
+  "title": "Lalea MCP",
+  "description": "Read-only personal Lalea video vocabulary plus local SRT/WebVTT dual-subtitle tools.",
+  "version": "0.1.1",
+  "websiteUrl": "https://lalea.app/?utm_source=mcp_registry",
+  "repository": {
+    "url": "https://github.com/lalea-app/lalea-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "lalea-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "LALEA_API_KEY",
+          "description": "Optional read-only Lalea MCP key (starts with lmcp_) from https://lalea.app/account#mcpCard. Required only for personal vocabulary tools.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

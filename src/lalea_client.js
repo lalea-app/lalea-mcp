@@ -126,7 +126,7 @@ export class LaleaClient {
         headers: {
           Authorization: `Bearer ${this.apiKey}`,
           Accept: "application/json",
-          "User-Agent": "lalea-mcp/0.1.0",
+          "User-Agent": "lalea-mcp/0.1.1",
         },
         redirect: "error",
         signal: controller.signal,

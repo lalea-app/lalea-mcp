@@ -21,6 +21,7 @@ if (args.includes("--help") || args.includes("-h")) {
       "  LALEA_BASE_URL  Optional API base URL (default: https://lalea.app)",
       "",
       "Usage:",
+      "  npx -y lalea-mcp@0.1.1",
       "  node ./bin/lalea-mcp.js",
       "",
     ].join("\n")
